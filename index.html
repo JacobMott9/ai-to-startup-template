@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YourStartup</title>
-  <meta name="description" content="A student startup prototype for BSAD 281.">
+  <title>TeeMates</title>
+  <meta name="description" content="TeeMates connects golfers with compatible playing partners based on handicap, availability and location.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,11 +14,12 @@
        Each link points to a "view" further down the page (#home, #explore, #about).
        ========================================================= -->
   <header class="site-header">
-    <a class="brand" href="#home" id="brand-name">YourStartup</a>
+    <a class="brand" href="#home" id="brand-name">TeeMates</a>
     <nav aria-label="Main">
       <a href="#home">Home</a>
       <a href="#explore">Explore</a>
       <a href="#about">About</a>
+      <a href="#login" id="login-link">Login</a>
     </nav>
   </header>
 
@@ -29,65 +30,158 @@
          ======================================================= -->
     <section id="home" data-view>
       <div class="hero">
-        <p class="eyebrow">Prototype</p>
-        <h1 id="tagline">One sentence that says what your startup does.</h1>
+        <p class="eyebrow">Find your next foursome</p>
+        <h1 id="tagline">Find golf partners who match your game and your schedule.</h1>
         <p class="lead" id="pitch">
-          Who is your customer, what problem do they have, and why is your
-          solution better than what they use today?
+          TeeMates helps golfers of all levels find playing partners nearby by
+          matching handicap, availability and preferred course or location.
         </p>
-        <a class="button" href="#explore">See it in action</a>
+        <a class="button" href="#explore">Find a playing partner</a>
       </div>
 
       <div class="steps">
         <div class="card">
-          <h2>1. Step one</h2>
-          <p>Describe the first thing a customer does.</p>
+          <h2>1. Set your profile</h2>
+          <p>Add your handicap, location and the times you want to play.</p>
         </div>
         <div class="card">
-          <h2>2. Step two</h2>
-          <p>Describe what happens next.</p>
+          <h2>2. Match with golfers</h2>
+          <p>Discover nearby players with a compatible skill level and schedule.</p>
         </div>
         <div class="card">
-          <h2>3. Step three</h2>
-          <p>Describe the result the customer gets.</p>
+          <h2>3. Book a round</h2>
+          <p>Find a tee time that works for everyone and enjoy your round.</p>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         VIEW 2: EXPLORE — a list built from the fake data in data.js.
+         VIEW 2: EXPLORE — sample golfers filtered by the signed-in member's location.
          ======================================================= -->
     <section id="explore" data-view hidden>
-      <h1>Explore</h1>
-      <p class="muted">These examples are fake. They come from <code>data.js</code>.</p>
+      <div id="partner-browse">
+        <h1>Find golfers near you</h1>
+        <p class="muted">Browse sample golfer profiles and find players in your location.</p>
+        <p class="muted" id="location-match-summary"></p>
 
-      <label class="search">
-        <span>Search</span>
-        <input type="search" id="search-box" placeholder="Type to filter…">
-      </label>
+        <label class="search">
+          <span>Search</span>
+          <input type="search" id="search-box" placeholder="Type to filter…">
+        </label>
 
-      <p class="muted" id="saved-count"></p>
-      <div class="grid" id="listing-grid"></div>
-      <p class="empty" id="empty-message" hidden>Nothing matches your search.</p>
+        <p class="muted" id="match-count"></p>
+        <p class="muted" id="round-feedback" role="status" aria-live="polite"></p>
+        <div class="grid" id="listing-grid"></div>
+        <p class="empty" id="empty-message" hidden>No playing partners match your location and search.</p>
+      </div>
+
     </section>
 
     <!-- =======================================================
          VIEW 3: ABOUT — your team and your story.
          ======================================================= -->
     <section id="about" data-view hidden>
-      <h1>About us</h1>
-      <p>Tell the story of why your team started this company.</p>
-      <p>Use first names only, or no names at all — this site is public.</p>
+      <h1>About TeeMates</h1>
+      <p>TeeMates started with a simple problem: golfers struggle to find partners with a similar handicap, an open schedule and a convenient location.</p>
+      <p>Our goal is to make it easier for golfers of every experience level to organize enjoyable group rounds and spend more time on the course.</p>
+    </section>
+
+    <!-- =======================================================
+         VIEW 4: LOGIN — demo accounts are stored in this browser only.
+         ======================================================= -->
+    <section id="login" data-view hidden>
+      <div class="card login-card">
+        <div id="login-form-panel">
+          <h1 id="auth-heading">Sign in to TeeMates</h1>
+          <p class="muted">This is a browser-only demo. Accounts stay in this browser and are not secure or shared with other golfers.</p>
+          <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+          <p class="signup-progress" id="signup-progress" aria-live="polite" hidden></p>
+          <form id="login-form" class="login-form">
+            <div class="signup-step" id="signup-step-1" hidden>
+              <label>
+                <span>Display name</span>
+                <input type="text" id="display-name" autocomplete="name" placeholder="Alex" required>
+              </label>
+              <label>
+                <span>Your city or town</span>
+                <input type="text" id="account-location" autocomplete="address-level2" placeholder="Halifax" required>
+              </label>
+              <p class="muted signup-help">Your location is used to find golfers in the same city or town.</p>
+            </div>
+            <div class="signup-step" id="signup-step-2" hidden>
+              <label>
+                <span>Choose a membership</span>
+                <select id="membership-plan" required></select>
+              </label>
+              <p class="muted plan-fee-note">Monthly membership prices are for this demo only. No payment is taken.</p>
+            </div>
+            <div class="signup-step" id="signup-step-3" hidden>
+              <label>
+                <span>Email</span>
+                <input type="email" id="login-email" autocomplete="email" placeholder="alex@example.com" required>
+              </label>
+              <label>
+                <span>Password (at least 8 characters)</span>
+                <input type="password" id="login-password" autocomplete="new-password" minlength="8" required>
+              </label>
+              <label>
+                <span>Confirm password</span>
+                <input type="password" id="confirm-password" autocomplete="new-password" minlength="8" required>
+              </label>
+            </div>
+            <label id="login-email-field">
+              <span>Email</span>
+              <input type="email" id="login-email-existing" autocomplete="email" placeholder="alex@example.com" required>
+            </label>
+            <label id="login-password-field">
+              <span>Password</span>
+              <input type="password" id="login-password-existing" autocomplete="current-password" required>
+            </label>
+            <div class="signup-navigation" id="signup-navigation" hidden>
+              <button class="button secondary" type="button" id="signup-back">Back</button>
+              <button class="button" type="button" id="signup-next">Next</button>
+            </div>
+            <button class="button" type="submit" id="auth-submit">Sign in</button>
+          </form>
+          <p class="auth-switch" id="auth-switch">New to TeeMates? <button class="link-button" id="auth-mode-toggle" type="button">Create an account</button></p>
+        </div>
+        <div id="account-created-panel" hidden>
+          <h1>Your account is ready</h1>
+          <p id="account-created-summary"></p>
+          <p class="muted">Sign in with the email and password you just created to continue to TeeMates.</p>
+          <button class="button" type="button" id="go-to-sign-in">Continue to sign in</button>
+        </div>
+        <div id="logged-in-panel" hidden>
+          <img class="account-photo" src="assets/jordan.svg" alt="Profile illustration">
+          <h1>Welcome, <span id="logged-in-name"></span></h1>
+          <p class="muted" id="membership-summary"></p>
+          <p class="muted">Your demo profile is stored only in this browser.</p>
+          <form id="profile-location-form" class="login-form">
+            <label>
+              <span>Your city or town for partner matching</span>
+              <input type="text" id="profile-location" autocomplete="address-level2" placeholder="Halifax" required>
+            </label>
+            <button class="button secondary" type="submit">Update location</button>
+          </form>
+          <p class="auth-message" id="profile-message" role="status" aria-live="polite" hidden></p>
+          <div class="reward-panel">
+            <h2>Your rewards</h2>
+            <p id="reward-summary"></p>
+            <button class="button secondary" type="button" id="redeem-reward" disabled>Redeem 100 points for a Fairway month</button>
+          </div>
+          <button class="button secondary" type="button" id="logout-button">Log out</button>
+        </div>
+      </div>
     </section>
 
   </main>
 
   <!-- Keep this footer. Your site must say it is a student project. -->
   <footer class="site-footer">
-    <p>Student prototype for BSAD 281 at St. Francis Xavier University. Not a real company — all data is fictional.</p>
+    <p>Student prototype for BSAD 281 at St. Francis Xavier University. Membership prices are simulated; do not enter sensitive personal information.</p>
   </footer>
 
-  <!-- Scripts load in this order: data first, then the code that uses it. -->
+  <!-- Scripts load in this order: startup copy first, then the page behavior. -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

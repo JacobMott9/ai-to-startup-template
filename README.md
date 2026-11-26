@@ -75,7 +75,7 @@ Copy one, fill in the blanks, and send it:
 
 ### What Copilot can't do here (on purpose)
 
-Real logins, real databases, real payments, real AI features, emails and texts all need servers, security and paid services. If you ask for them, Copilot will offer to **fake** them instead (for example, a checkout page that shows a pretend confirmation). That's the right answer for a prototype. Add the real version to the *"What a real version would need"* list in your project log — it's part of your grade.
+Real logins, payments, email, and messaging require properly hosted services and security work. TeeMates has no messaging feature or server. Its account flow is a browser-only demo: accounts stay in one browser and are not secure or shared with other golfers.
 
 ## Step 5 — Save a checkpoint (commit) every time something works
 
@@ -124,7 +124,7 @@ That link is your live site. Every commit updates it automatically within a few 
 
 - No real personal information about anyone — all data is fake.
 - No passwords, API keys or secrets in any file.
-- No real payments, logins or forms that send data anywhere.
+- No real payments. Use only throwaway credentials with the browser-only account demo; do not treat it as production authentication.
 - No real company logos, brand names or copyrighted characters.
 - Keep the footer saying this is a student prototype.
 - No installs, no outside code libraries, no build tools.
@@ -135,7 +135,7 @@ That link is your live site. Every commit updates it automatically within a few 
 |---|---|
 | `index.html` | The structure and text of your site |
 | `styles.css` | How it looks: colours, fonts, spacing |
-| `data.js` | All your fake data (listings, prices, users…) |
+| `data.js` | Startup copy, membership display prices and sample golfer data |
 | `app.js` | What the site *does* when people click things |
 | `project-notes/PROJECT_LOG.md` | Your team's record of prompts, problems and decisions |
 | `project-notes/BUSINESS_CASE.md` | The business reasoning behind your prototype |

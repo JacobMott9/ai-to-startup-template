@@ -16,6 +16,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -142,6 +143,89 @@ h1 { line-height: 1.2; }
   gap: 16px;
 }
 .empty { color: var(--muted); font-style: italic; }
+/* ---------- Login ---------- */
+.login-card {
+  max-width: 520px;
+  margin: 32px auto;
+}
+.login-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+.signup-step {
+  display: grid;
+  gap: 14px;
+}
+.signup-navigation {
+  display: flex;
+  gap: 12px;
+}
+.signup-navigation .button { margin-top: 4px; }
+.signup-progress {
+  margin: 18px 0 0;
+  color: var(--brand);
+  font-weight: 600;
+}
+.login-form label span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.login-form input,
+.login-form select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.login-form .button {
+  justify-self: start;
+  margin-top: 4px;
+}
+.auth-switch { margin: 20px 0 0; }
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.auth-message {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #fff3cd;
+  color: #664d03;
+}
+.plan-fee-note { margin: 0; }
+.reward-panel {
+  margin: 24px 0;
+  padding: 16px;
+  background: var(--background);
+  border-radius: var(--radius);
+}
+.reward-panel h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.reward-panel p { margin: 0 0 12px; }
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.profile-photo,
+.account-photo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  margin-bottom: 12px;
+}
+.account-photo { margin: 0 0 16px; }
 
 /* ---------- Footer ---------- */
 .site-footer {
