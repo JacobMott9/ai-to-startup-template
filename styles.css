@@ -313,6 +313,18 @@ h1 { line-height: 1.2; }
   background: var(--background);
   border-radius: var(--radius);
 }
+.my-rounds { margin: 24px 0; }
+.my-rounds > h2 { font-size: 1.2rem; }
+.my-rounds-list {
+  display: grid;
+  gap: 12px;
+}
+.my-round h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.my-round p { overflow-wrap: anywhere; }
+.my-round .button { margin-top: 0; }
 .reward-panel h2 { font-size: 1.1rem; margin: 0 0 8px; }
 .reward-panel p { margin: 0 0 12px; }
 .button:disabled {

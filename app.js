@@ -53,6 +53,9 @@
   const profileLocationForm = document.getElementById("profile-location-form");
   const profileLocationInput = document.getElementById("profile-location");
   const profileMessage = document.getElementById("profile-message");
+  const myRoundsList = document.getElementById("my-rounds-list");
+  const myRoundsEmpty = document.getElementById("my-rounds-empty");
+  const myRoundsMessage = document.getElementById("my-rounds-message");
   const rewardSummary = document.getElementById("reward-summary");
   const redeemRewardButton = document.getElementById("redeem-reward");
   const locationMatchSummary = document.getElementById("location-match-summary");
@@ -170,9 +173,10 @@
       const points = Number(account.points) || 0;
       const rewardMonths = Number(account.rewardMonths) || 0;
       rewardSummary.textContent = points + " points · " + rewardMonths +
-        " Fairway reward month(s) available. Points and rewards are illustrative demo data.";
+        " Fairway reward month(s) available. Earn 10 points when a round is marked as played. Points and rewards are illustrative demo data.";
       redeemRewardButton.disabled = points < 100;
     }
+    renderMyRounds();
   }
 
   function setAuthMode(mode) {
@@ -416,6 +420,68 @@
     accounts[index] = Object.assign({}, accounts[index], changes);
     localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
     updateLoginStatus();
+  }
+
+  function renderMyRounds() {
+    const invites = activeAccount && Array.isArray(activeAccount.invites)
+      ? activeAccount.invites
+      : [];
+    myRoundsList.replaceChildren();
+    myRoundsEmpty.hidden = invites.length > 0;
+    myRoundsMessage.hidden = true;
+    myRoundsMessage.textContent = "";
+
+    invites.forEach(function (invite, index) {
+      const card = document.createElement("article");
+      card.className = "card my-round";
+
+      const title = document.createElement("h3");
+      title.textContent = invite.partnerName || "Golf partner";
+
+      const details = document.createElement("p");
+      details.textContent = [
+        "Date: " + (invite.date || "Not set"),
+        "Time: " + (invite.timeOfDay || "Not set"),
+        "Course: " + (invite.course || "Not set"),
+        "Holes: " + (Number(invite.holes) || 0),
+        "Status: " + (invite.status || "Pending")
+      ].join(" · ");
+
+      card.append(title, details);
+      if (invite.status === "Pending") {
+        const playedButton = document.createElement("button");
+        playedButton.type = "button";
+        playedButton.className = "button secondary";
+        playedButton.textContent = "Mark as played";
+        playedButton.addEventListener("click", function () {
+          if (!activeAccount || !Array.isArray(activeAccount.invites)) {
+            return;
+          }
+          const currentInvite = activeAccount.invites[index];
+          if (!currentInvite || currentInvite.status !== "Pending") {
+            renderMyRounds();
+            return;
+          }
+
+          try {
+            const updatedInvites = activeAccount.invites.map(function (savedInvite, inviteIndex) {
+              return inviteIndex === index
+                ? Object.assign({}, savedInvite, { status: "Played" })
+                : savedInvite;
+            });
+            updateCurrentAccount({
+              invites: updatedInvites,
+              points: (Number(activeAccount.points) || 0) + 10
+            });
+          } catch (error) {
+            myRoundsMessage.textContent = "Could not mark this round as played. " + error.message;
+            myRoundsMessage.hidden = false;
+          }
+        });
+        card.append(playedButton);
+      }
+      myRoundsList.append(card);
+    });
   }
 
   function normalizeLocation(location) {
