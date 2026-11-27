@@ -18,6 +18,7 @@
     <nav aria-label="Main">
       <a href="#home">Home</a>
       <a href="#explore">Explore</a>
+      <a href="#network">Network</a>
       <a href="#about">About</a>
       <a href="#login" id="login-link">Login</a>
     </nav>
@@ -69,6 +70,19 @@
           <input type="search" id="search-box" placeholder="Type to filter…">
         </label>
 
+        <fieldset class="handicap-filter">
+          <legend>Handicap range (0–54)</legend>
+          <label>
+            <span>From</span>
+            <input type="number" id="handicap-min" min="0" max="54" step="1" placeholder="Any">
+          </label>
+          <label>
+            <span>To</span>
+            <input type="number" id="handicap-max" min="0" max="54" step="1" placeholder="Any">
+          </label>
+        </fieldset>
+        <p class="muted" id="handicap-filter-message" role="status" aria-live="polite"></p>
+
         <p class="muted" id="match-count"></p>
         <p class="muted" id="round-feedback" role="status" aria-live="polite"></p>
         <div class="grid" id="listing-grid"></div>
@@ -78,22 +92,93 @@
     </section>
 
     <!-- =======================================================
-         VIEW 3: ABOUT — your team and your story.
+         VIEW 3: NETWORK — an illustrative city network effect.
+         ======================================================= -->
+    <section id="network" data-view hidden>
+      <h1>More golfers, better chances to match</h1>
+      <p class="lead">See how TeeMates can become more valuable as golfers join in the same city.</p>
+
+      <div class="card network-controls">
+        <label for="city-golfer-count">Golfers in this city: <output id="city-golfer-count-value" for="city-golfer-count">50</output></label>
+        <input type="range" id="city-golfer-count" min="1" max="200" value="50">
+      </div>
+
+      <div class="network-metrics">
+        <article class="card network-metric">
+          <h2>Estimated compatible pairings</h2>
+          <p class="network-value" id="possible-pairings">184</p>
+          <p class="muted">Estimated pairs that share a compatible handicap range and preferred time.</p>
+        </article>
+        <article class="card network-metric">
+          <h2>Chance of finding a match</h2>
+          <p class="network-value" id="match-chance">100.0%</p>
+          <p class="muted">Estimated chance a new member finds someone in their handicap range and preferred time.</p>
+        </article>
+      </div>
+
+      <div class="card network-chart-card">
+        <h2>City network at a glance</h2>
+        <div class="network-chart-row">
+          <span>Compatible pairings</span>
+          <div class="network-bar-track" aria-hidden="true">
+            <div class="network-bar" id="pairings-bar"></div>
+          </div>
+        </div>
+        <div class="network-chart-row">
+          <span>Match chance</span>
+          <div class="network-bar-track" aria-hidden="true">
+            <div class="network-bar network-bar-secondary" id="match-chance-bar"></div>
+          </div>
+        </div>
+        <p class="muted network-caption">As more golfers join, match quality can improve because members have more potential partners to choose from.</p>
+        <p class="network-cold-start"><strong>The cold-start problem:</strong> a small city network may not have enough golfers with compatible handicaps and schedules yet. TeeMates would need to build a local community before matches feel reliable.</p>
+        <p class="muted network-assumption">Illustrative estimate only: assumes 30% of other golfers fit a member's handicap range and 50% share their preferred time. Actual compatibility will vary.</p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 4: ABOUT — your team and your story.
          ======================================================= -->
     <section id="about" data-view hidden>
       <h1>About TeeMates</h1>
       <p>TeeMates started with a simple problem: golfers struggle to find partners with a similar handicap, an open schedule and a convenient location.</p>
       <p>Our goal is to make it easier for golfers of every experience level to organize enjoyable group rounds and spend more time on the course.</p>
+      <div class="steps">
+        <article class="card">
+          <h2>Our team</h2>
+          <p><strong>[Your name]</strong> — [Your role]</p>
+        </article>
+        <article class="card">
+          <h2>How TeeMates makes money</h2>
+          <p>TeeMates would earn revenue from monthly memberships:</p>
+          <ul>
+            <li>Free — $0/month</li>
+            <li>Fairway — $5/month</li>
+            <li>Club — $10/month</li>
+          </ul>
+          <p class="muted">These are prototype display prices; no payment is taken.</p>
+        </article>
+        <article class="card">
+          <h2>What's simulated in this prototype</h2>
+          <ul>
+            <li>Golfer profiles and local matches use made-up sample data.</li>
+            <li>Accounts and profile details stay in this browser and are not secure or shared.</li>
+            <li>Membership prices and reward points are for demonstration only. There are no real payments, tee-time bookings, or messages.</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <!-- =======================================================
-         VIEW 4: LOGIN — demo accounts are stored in this browser only.
+         VIEW 5: LOGIN — demo accounts are stored in this browser only.
          ======================================================= -->
     <section id="login" data-view hidden>
+      <p class="demo-banner" role="note">DEMO ONLY: use fake details, nothing is sent anywhere.</p>
       <div class="card login-card">
         <div id="login-form-panel">
           <h1 id="auth-heading">Sign in to TeeMates</h1>
           <p class="muted">This is a browser-only demo. Accounts stay in this browser and are not secure or shared with other golfers.</p>
+          <button class="button secondary demo-fill-button" type="button" id="use-demo-account">Use demo account</button>
           <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
           <p class="signup-progress" id="signup-progress" aria-live="polite" hidden></p>
           <form id="login-form" class="login-form">
@@ -118,7 +203,7 @@
             <div class="signup-step" id="signup-step-3" hidden>
               <label>
                 <span>Email</span>
-                <input type="email" id="login-email" autocomplete="email" placeholder="alex@example.com" required>
+                <input type="email" id="login-email" autocomplete="email" placeholder="demo@example.com" required>
               </label>
               <label>
                 <span>Password (at least 8 characters)</span>
@@ -131,7 +216,7 @@
             </div>
             <label id="login-email-field">
               <span>Email</span>
-              <input type="email" id="login-email-existing" autocomplete="email" placeholder="alex@example.com" required>
+              <input type="email" id="login-email-existing" autocomplete="email" placeholder="demo@example.com" required>
             </label>
             <label id="login-password-field">
               <span>Password</span>

@@ -26,6 +26,7 @@
   const authMessage = document.getElementById("auth-message");
   const authSubmit = document.getElementById("auth-submit");
   const authModeToggle = document.getElementById("auth-mode-toggle");
+  const useDemoAccountButton = document.getElementById("use-demo-account");
   const authSwitch = document.getElementById("auth-switch");
   const signupProgress = document.getElementById("signup-progress");
   const signupNavigation = document.getElementById("signup-navigation");
@@ -58,8 +59,17 @@
   const roundFeedback = document.getElementById("round-feedback");
   const matchCount = document.getElementById("match-count");
   const searchBox = document.getElementById("search-box");
+  const handicapMinInput = document.getElementById("handicap-min");
+  const handicapMaxInput = document.getElementById("handicap-max");
+  const handicapFilterMessage = document.getElementById("handicap-filter-message");
   const grid = document.getElementById("listing-grid");
   const emptyMessage = document.getElementById("empty-message");
+  const cityGolferCount = document.getElementById("city-golfer-count");
+  const cityGolferCountValue = document.getElementById("city-golfer-count-value");
+  const possiblePairings = document.getElementById("possible-pairings");
+  const matchChance = document.getElementById("match-chance");
+  const pairingsBar = document.getElementById("pairings-bar");
+  const matchChanceBar = document.getElementById("match-chance-bar");
 
   let authMode = "login";
   let signupStep = 1;
@@ -160,7 +170,7 @@
       const points = Number(account.points) || 0;
       const rewardMonths = Number(account.rewardMonths) || 0;
       rewardSummary.textContent = points + " points · " + rewardMonths +
-        " Fairway reward month(s) available. Earn 10 points each time you record a completed round.";
+        " Fairway reward month(s) available. Points and rewards are illustrative demo data.";
       redeemRewardButton.disabled = points < 100;
     }
   }
@@ -214,6 +224,17 @@
 
   authModeToggle.addEventListener("click", function () {
     setAuthMode(authMode === "login" ? "register" : "login");
+  });
+
+  useDemoAccountButton.addEventListener("click", function () {
+    const demoEmail = "demo@example.com";
+    const demoPassword = "DemoPass123!";
+    loginEmailInput.value = demoEmail;
+    loginPasswordInput.value = demoPassword;
+    signupEmailInput.value = demoEmail;
+    signupPasswordInput.value = demoPassword;
+    confirmPasswordInput.value = demoPassword;
+    clearAuthMessage();
   });
 
   signupNextButton.addEventListener("click", function () {
@@ -398,7 +419,10 @@
   }
 
   function normalizeLocation(location) {
-    return location.trim().toLocaleLowerCase();
+    return location.trim()
+      .replace(/\s*,\s*(?:ns|nova\s+scotia)\s*$/i, "")
+      .replace(/\s+/g, " ")
+      .toLocaleLowerCase();
   }
 
   function makeCard(item) {
@@ -417,81 +441,230 @@
     const title = document.createElement("h2");
     title.textContent = item.name;
 
+    const details = document.createElement("p");
+    details.textContent = "Handicap " + item.handicap + " · Available " + item.availability;
+
     const text = document.createElement("p");
     text.textContent = item.description;
 
-    const playedButton = document.createElement("button");
-    playedButton.type = "button";
-    playedButton.className = "button secondary";
-    const roundsPlayed = activeAccount && Array.isArray(activeAccount.roundsPlayed)
-      ? activeAccount.roundsPlayed
+    const invites = activeAccount && Array.isArray(activeAccount.invites)
+      ? activeAccount.invites
       : [];
-    const partnerRounds = roundsPlayed.filter(function (round) {
-      return round.partnerId === item.id;
-    }).length;
-    playedButton.textContent = partnerRounds
-      ? "Log another round with this golfer (+10 points)"
-      : "Mark round played (+10 points)";
-    playedButton.addEventListener("click", function () {
-      markRoundPlayed(item);
+    const inviteSent = invites.some(function (invite) {
+      return invite.partnerId === item.id && invite.status === "Pending";
+    });
+    const inviteButton = document.createElement("button");
+    inviteButton.type = "button";
+    inviteButton.className = "button secondary";
+    inviteButton.textContent = inviteSent ? "Invite sent" : "Invite to play";
+    inviteButton.disabled = !activeAccount || inviteSent;
+
+    const inviteForm = document.createElement("form");
+    inviteForm.className = "invite-form";
+    inviteForm.hidden = true;
+
+    function addInviteField(labelText, control) {
+      const label = document.createElement("label");
+      const labelTextElement = document.createElement("span");
+      labelTextElement.textContent = labelText;
+      label.append(labelTextElement, control);
+      inviteForm.append(label);
+    }
+
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.required = true;
+    addInviteField("Date", dateInput);
+
+    const timeSelect = document.createElement("select");
+    timeSelect.required = true;
+    [
+      ["", "Choose a time"],
+      ["Early morning", "Early morning"],
+      ["Mid-morning", "Mid-morning"],
+      ["Afternoon", "Afternoon"],
+      ["Evening", "Evening"]
+    ].forEach(function (choice) {
+      const option = document.createElement("option");
+      option.value = choice[0];
+      option.textContent = choice[1];
+      timeSelect.append(option);
+    });
+    addInviteField("Time of day", timeSelect);
+
+    const courseSelect = document.createElement("select");
+    courseSelect.required = true;
+    [
+      ["", "Choose a course"],
+      ["Maple Ridge Golf Club", "Maple Ridge Golf Club"],
+      ["Harbour View Links", "Harbour View Links"],
+      ["Pine Hollow Course", "Pine Hollow Course"]
+    ].forEach(function (choice) {
+      const option = document.createElement("option");
+      option.value = choice[0];
+      option.textContent = choice[1];
+      courseSelect.append(option);
+    });
+    addInviteField("Course", courseSelect);
+
+    const holesSelect = document.createElement("select");
+    holesSelect.required = true;
+    [
+      ["9", "9 holes"],
+      ["18", "18 holes"]
+    ].forEach(function (choice) {
+      const option = document.createElement("option");
+      option.value = choice[0];
+      option.textContent = choice[1];
+      holesSelect.append(option);
+    });
+    addInviteField("Holes", holesSelect);
+
+    const inviteActions = document.createElement("div");
+    inviteActions.className = "invite-actions";
+    const sendInviteButton = document.createElement("button");
+    sendInviteButton.type = "submit";
+    sendInviteButton.className = "button";
+    sendInviteButton.textContent = "Send invite";
+    const cancelInviteButton = document.createElement("button");
+    cancelInviteButton.type = "button";
+    cancelInviteButton.className = "button secondary";
+    cancelInviteButton.textContent = "Cancel";
+    inviteActions.append(sendInviteButton, cancelInviteButton);
+    inviteForm.append(inviteActions);
+
+    inviteButton.addEventListener("click", function () {
+      inviteForm.hidden = false;
+      inviteButton.hidden = true;
+    });
+    cancelInviteButton.addEventListener("click", function () {
+      inviteForm.reset();
+      inviteForm.hidden = true;
+      inviteButton.hidden = false;
+    });
+    inviteForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!activeAccount) {
+        return;
+      }
+      try {
+        const accountInvites = Array.isArray(activeAccount.invites) ? activeAccount.invites : [];
+        updateCurrentAccount({
+          invites: accountInvites.concat({
+            partnerId: item.id,
+            partnerName: item.name,
+            date: dateInput.value,
+            timeOfDay: timeSelect.value,
+            course: courseSelect.value,
+            holes: Number(holesSelect.value),
+            status: "Pending",
+            createdAt: new Date().toISOString()
+          })
+        });
+        roundFeedback.textContent = "Invite to play with " + item.name +
+          " saved with Pending status in this browser.";
+        renderListings();
+      } catch (error) {
+        roundFeedback.textContent = "Could not save invite. " + error.message;
+      }
     });
 
-    card.append(photo, tag, title, text, playedButton);
-    return card;
-  }
-
-  function markRoundPlayed(item) {
+    card.append(photo, tag, title, details, text, inviteButton, inviteForm);
     if (!activeAccount) {
-      return;
+      const signInPrompt = document.createElement("p");
+      signInPrompt.className = "muted card-sign-in-prompt";
+      const signInLink = document.createElement("a");
+      signInLink.href = "#login";
+      signInLink.textContent = "Sign in to send an invite.";
+      signInPrompt.append(signInLink);
+      card.append(signInPrompt);
     }
-    try {
-      updateCurrentAccount({
-        roundsPlayed: (Array.isArray(activeAccount.roundsPlayed) ? activeAccount.roundsPlayed : [])
-          .concat({ partnerId: item.id, playedAt: new Date().toISOString() }),
-        points: (Number(activeAccount.points) || 0) + 10
-      });
-      roundFeedback.textContent = "Round with " + item.name + " marked played. 10 demo reward points added.";
-      renderListings();
-    } catch (error) {
-      roundFeedback.textContent = "Could not update rewards. " + error.message;
-    }
+    return card;
   }
 
   function renderListings() {
     const query = searchBox.value.trim().toLowerCase();
+    const minHandicap = handicapMinInput.value === "" ? null : Number(handicapMinInput.value);
+    const maxHandicap = handicapMaxInput.value === "" ? null : Number(handicapMaxInput.value);
     const location = activeAccount && activeAccount.location
       ? normalizeLocation(activeAccount.location)
       : "";
     locationMatchSummary.textContent = location
       ? "Showing golfers in " + activeAccount.location + ". Only same-city matches are shown."
-      : "Sign in and add your city or town to see local matches.";
+      : activeAccount
+        ? "Add your city or town to see local matches."
+        : "Previewing all sample golfers. Sign in and add your city or town to see local matches.";
+    handicapFilterMessage.textContent = "";
+    if (!handicapMinInput.checkValidity() || !handicapMaxInput.checkValidity()) {
+      handicapFilterMessage.textContent = "Enter a whole-number handicap from 0 to 54.";
+      grid.replaceChildren();
+      emptyMessage.hidden = false;
+      emptyMessage.textContent = "Correct the handicap range to see matching golfers.";
+      matchCount.textContent = "Invalid handicap range.";
+      return;
+    }
+    if (minHandicap !== null && maxHandicap !== null && minHandicap > maxHandicap) {
+      handicapFilterMessage.textContent = "The minimum handicap must not be higher than the maximum.";
+      grid.replaceChildren();
+      emptyMessage.hidden = false;
+      emptyMessage.textContent = "Adjust the handicap range to see matching golfers.";
+      matchCount.textContent = "Invalid handicap range.";
+      return;
+    }
     const matches = LISTINGS.filter(function (item) {
-      const text = (item.name + " " + item.category + " " + item.location + " " + item.description).toLowerCase();
-      return location && normalizeLocation(item.location) === location && text.indexOf(query) !== -1;
+      const text = (
+        item.name + " " + item.handicap + " " + item.availability + " " +
+        item.category + " " + item.location + " " + item.description
+      ).toLowerCase();
+      const withinHandicap = (minHandicap === null || item.handicap >= minHandicap) &&
+        (maxHandicap === null || item.handicap <= maxHandicap);
+      const inLocation = location
+        ? normalizeLocation(item.location) === location
+        : !activeAccount;
+      return inLocation &&
+        text.indexOf(query) !== -1 && withinHandicap;
     });
     grid.replaceChildren.apply(grid, matches.map(makeCard));
     emptyMessage.hidden = matches.length > 0;
     emptyMessage.textContent = location
       ? "No playing partners in " + activeAccount.location + " match your search."
-      : "Add a city or town to your account to see matching golfers.";
+      : activeAccount
+        ? "Add a city or town to your account to see matching golfers."
+        : "No sample golfers match your search and handicap range.";
     matchCount.textContent = matches.length +
-      (matches.length === 1 ? " golfer in your area" : " golfers in your area");
+      (location
+        ? matches.length === 1 ? " golfer in your area" : " golfers in your area"
+        : matches.length === 1 ? " sample golfer" : " sample golfers");
   }
 
+  function updateNetworkScenario() {
+    const golfers = Number(cityGolferCount.value);
+    const compatibilityChance = 0.3 * 0.5;
+    const pairings = golfers * (golfers - 1) / 2 * compatibilityChance;
+    const chance = (1 - Math.pow(1 - compatibilityChance, golfers - 1)) * 100;
+    const maximumPairings = 200 * 199 / 2 * compatibilityChance;
+
+    cityGolferCountValue.textContent = golfers;
+    possiblePairings.textContent = Math.round(pairings).toLocaleString();
+    matchChance.textContent = chance.toFixed(1) + "%";
+    pairingsBar.style.width = (pairings / maximumPairings * 100) + "%";
+    matchChanceBar.style.width = chance + "%";
+  }
+
+  cityGolferCount.addEventListener("input", updateNetworkScenario);
   searchBox.addEventListener("input", renderListings);
+  handicapMinInput.addEventListener("input", renderListings);
+  handicapMaxInput.addEventListener("input", renderListings);
 
   function showView() {
-    const requested = (window.location.hash || "#login").slice(1);
+    const requested = (window.location.hash || "#home").slice(1);
     const views = document.querySelectorAll("[data-view]");
     const exists = Array.prototype.some.call(views, function (view) {
       return view.id === requested;
     });
     let current = exists ? requested : "home";
 
-    if (current === "explore" && !activeAccount) {
-      current = "login";
-      showAuthMessage("Sign in or create an account before exploring playing partners.");
-    } else if (current === "explore" && !activeAccount.location) {
+    if (current === "explore" && activeAccount && !activeAccount.location) {
       current = "login";
       profileMessage.textContent = "Add your city or town to your account to find partners in the same location.";
       profileMessage.hidden = false;
@@ -519,6 +692,7 @@
   setAuthMode("login");
   updateLoginStatus();
   window.addEventListener("hashchange", showView);
+  updateNetworkScenario();
   renderListings();
   showView();
 })();
