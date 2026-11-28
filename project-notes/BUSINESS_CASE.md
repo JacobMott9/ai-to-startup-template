@@ -70,3 +70,5 @@ A real version would need user accounts with email and age verification; a datab
 - **Reliability and no-shows:** A reliability score, reminders, and proportionate penalties could help address users who regularly fail to show up.
 - **Harmful use:** Because golf can be associated with gambling, TeeMates should verify that users meet the legal age requirements for any gambling-related features or activities it supports.
 - **Societal impact:** TeeMates could reduce loneliness for people new to an area. The service should minimize unnecessary time spent in the app rather than optimize for engagement. Success should be measured by rounds of golf played.
+
+

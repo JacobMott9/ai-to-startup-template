@@ -47,6 +47,8 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 ## Reflection (fill in at the end)
 
-1. What surprised you most about building software with AI?
-2. Which parts were easy, and which were hard? Why do you think that is?
-3. If a competitor had the same AI tool, how long would it take them to copy your site?
+1. **What surprised you most about building software with AI?** I was surprised by how quickly AI could help organize my notes into a complete, readable business case. It was useful for improving clarity and checking the word count, but I still needed to review the content to make sure it answered the assignment, kept the original format, and reflected my ideas.
+2. **Which parts were easy, and which were hard? Why?** Drafting and reorganizing the sections was relatively easy because the assignment provided a clear structure and I already had ideas about TeeMates. The harder part was making sure every prompt was answered without losing important detail or exceeding the word limit. The business case also required distinguishing assumptions about a future service from features that are already in the prototype.
+3. **If a competitor had the same AI tool, how long would it take them to copy your site?** They could likely recreate a similar website or prototype in a weekend. The interface and basic matching filters are not a lasting advantage. Building a trusted local network, course partnerships, and real data about match outcomes would take much longer—potentially one or two golf seasons in each region.
+
+
