@@ -3,7 +3,7 @@
 Keep this up to date as you go — a few lines per work session is enough. It's much harder to reconstruct at the end.
 
 **Team name:**
-**Startup name:**
+**Startup name:** TeeMates
 **Live site link:**
 
 ---
@@ -12,15 +12,16 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 Copy this block for each session.
 
-### Session — [date] — driver: [first name]
+### Session — 2026-11-28 — driver: [not provided]
 
-- **Goal for this session:**
+- **Goal for this session:** Create and refine the TeeMates business case using the project brief's six-section format.
 - **Key prompts we gave Copilot** (paste the important ones):
-  1.
-  2.
-- **What worked:**
-- **What broke, and how we fixed it:**
-- **Committed?** yes / no — commit message:
+  1. “Input this into business case,” followed by the TeeMates material on customers, value chain, network effects, VRIN, cloud operations, and risks and ethics.
+  2. “Make sure everything is answered and follows the same format as the original.”
+  3. “Make it around 1500 words with a maximum of 1800.”
+- **What worked:** Organized the supplied ideas under the original six headings, made the template questions explicit, and refined the draft to 1,461 words while retaining the main examples and recommendations.
+- **What broke, and how we fixed it:** No software failures or blockers were reported. The draft was adjusted for completeness, template formatting, and word count.
+- **Committed?** no — not committed during this session.
 
 ---
 
@@ -28,7 +29,7 @@ Copy this block for each session.
 
 | Date | What went wrong | What we tried | What finally fixed it |
 |---|---|---|---|
-| | | | |
+| — | No software failures or blockers reported. | — | — |
 
 ## What a real version would need
 
@@ -36,7 +37,13 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
-| | | |
+| User accounts and email/age verification | Identify users, support account recovery, and enforce age requirements for relevant features. | Medium; use an established authentication service, with added work to define and verify age requirements. |
+| Production database and matching service | Store profiles, handicaps, availability, ratings, match history, and reliably find compatible groups. | High; this is core product infrastructure and needs privacy, security, and operational maintenance. |
+| Notifications | Let users coordinate matches and receive reminders through email, SMS, or push. | Medium; provider fees and delivery management continue as usage grows. |
+| Payments and memberships | Collect subscription payments for paid matching features without storing card details directly. | Medium; a payment provider reduces implementation work, but fees and subscription support remain. |
+| Course booking integrations and partner tools | Help groups settle tee times and give courses a way to manage partnership offers or off-peak inventory. | High; integration access varies by course system and may require individual agreements, a dashboard, and ongoing account management. |
+| Safety, moderation, and reporting | Support profile verification, blocking, reports, fair matching, and responses to safety concerns and no-shows. | High and ongoing; requires product safeguards, moderation processes, and potentially staff. |
+| Privacy, security, backups, and service reliability | Protect personal and location data, meet applicable privacy obligations, recover from outages, and maintain user trust during peak booking times. | Medium to high; requires secure design, monitoring, portable infrastructure, backups, and continuing operational work. |
 
 ## Reflection (fill in at the end)
 
